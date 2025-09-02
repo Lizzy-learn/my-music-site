@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Birthday Wishes</title>
+    <style>
+        body {
+            background: #ffe6f0;
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .screen {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        #screen1 {
+            display: flex; /* show first screen initially */
+        }
+
+        h1 {
+            margin-top: 50px;
+            font-size: 3em;
+            color: #ff1493;
+            text-shadow: 2px 2px #ffccff;
+        }
+
+        #wish-container {
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .balloon {
+            width: 40px;
+            position: absolute;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { bottom: -150px; }
+            100% { bottom: 100%; }
+        }
+
+        #btn {
+            padding: 20px 40px;
+            font-size: 1.5em;
+            background-color: #ff69b4;
+            border: none;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #btn:hover {
+            background-color: #ff1493;
+        }
+
+        .cake {
+            width: 200px;
+            margin: 20px auto;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Screen 1: Button -->
+    <div id="screen1" class="screen">
+        <h1>Click the Button for a Surprise! 🎉</h1>
+        <button id="btn" onclick="showWishes()">Celebrate 🎂</button>
+    </div>
+
+    <!-- Screen 2: Wishes -->
+    <div id="screen2" class="screen">
+        <div id="wish-container">
+            <h1>🎈 Happy Birthday to You Anil 🎉 🎁</h1>
+            <p>May the abundance of the Love of Christ fill all the days of your life.<br>
+            </p>
+         <p> May God’s blessings always be with you, guiding and protecting you through every step of life. <br>
+             No matter what challenges or hurdles come your way, <br>
+             I believe you will overcome them with strength, faith, and grace. <br>
+             Wishing you endless happiness, good health, and success ahead!"</p>
+         <h4> Have a Blessed Birthday!</h4>
+
+            <img src="anil.jpg" class="cake" alt="Birthday Cake">
+            <div id="balloons"></div>
+            <audio id="song" src="birthday.mp3"></audio>
+        </div>
+    </div>
+
+    <script>
+        function showWishes() {
+            // Hide first screen
+            document.getElementById('screen1').style.display = 'none';
+            // Show second screen
+            document.getElementById('screen2').style.display = 'flex';
+
+            // Play birthday song
+            document.getElementById('song').play();
+
+            // Balloons animation
+            const balloonContainer = document.getElementById('balloons');
+            for (let i = 0; i < 10; i++) {
+                const balloon = document.createElement('img');
+                balloon.src = "balloon.png"; // Local image
+                balloon.className = "balloon";
+                balloon.style.left = Math.random() * 100 + "vw";
+                balloon.style.animationDuration = (4 + Math.random() * 4) + "s";
+                balloonContainer.appendChild(balloon);
+            }
+        }
+    </script>
+
+</body>
+</html>
